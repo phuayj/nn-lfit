@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nn-lfit"
+version = "0.1.0"
+description = "NN-LFIT algorithm for Boolean benchmarks and DREAM4 challenge datasets."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "NN-LFIT contributors" }]
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "scikit-learn",
+    "torch",
+    "python-sat",
+]
+
+[project.optional-dependencies]
+dev = ["black", "ruff", "pytest"]
+
+[tool.setuptools]
+packages = ["nn", "nn_lfit", "tools"]
+include-package-data = true
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I"]
+ignore = ["E203", "E501"]
